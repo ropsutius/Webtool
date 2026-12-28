@@ -32,3 +32,5 @@ coverage
 /build
 
 *.code-workspace
+# Vercel
+.vercel
