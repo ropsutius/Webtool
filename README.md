@@ -2,6 +2,8 @@
 
 A browser tool for designing multi-layer woven fabrics. You edit the weave as a grid of squares, and a 3D model of the fabric shows how the yarns run through each layer.
 
+**[Try the live demo](https://webtool-orcin.vercel.app/)** (best on a computer with a mouse)
+
 ![A two-layer plain weave as a 3D model and as an editable grid](docs/screenshot.png)
 
 ## Background
