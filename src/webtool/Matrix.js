@@ -50,6 +50,7 @@ const matrix = {
 };
 
 const pointRegex = new RegExp(/^1*0*$/);
+export const MAX_LAYERS = 4;
 
 export function initMatrix(options) {
   matrix.height = options.height;
@@ -84,15 +85,23 @@ export function updateMatrix(newMatrix) {
   matrix.hoveredOverPoints = [];
 }
 
-export function updateLayers() {
-  if (matrix.layers === 4) matrix.layers = 1;
-  else matrix.layers += 1;
+// Check if the current weave can be shown with the given number of layers
+export function canUseLayers(layers) {
+  const current = matrix.layers;
+  matrix.layers = layers;
+  const isUsable = matrix.testMatrix();
+  matrix.layers = current;
+  return isUsable;
+}
 
+export function setLayers(layers) {
+  if (layers === matrix.layers || !canUseLayers(layers)) return;
+
+  matrix.layers = layers;
   matrix.clearIds();
 
   ThreeDView.clearScene();
-  if (matrix.testMatrix()) ThreeDView.populateScene();
-  else alert(`Unable to convert current weave to ${matrix.layers} layers`);
+  ThreeDView.populateScene();
 
   PixelView.clearScene();
   PixelView.populateScene();

@@ -19,7 +19,7 @@ In 2022–2023 I rebuilt the interface with Vue and reworked the weave logic.
 - **Linked views:** edit in the grid or directly in the 3D model, and both update
 - **One to four layers:** start from a blank canvas or a plain weave. The size is rounded up to fit the number of layers
 - **Valid layers:** clicking steps a yarn through the layers, so it can't end up in an impossible position
-- **Layer conversion:** view the same pattern with a different number of layers. The tool warns you if the pattern doesn't work that way
+- **Layer conversion:** view the same pattern with a different number of layers. Numbers that don't work with the pattern are grayed out
 - **Export:** `.png` and `.tif` images with one pixel per square, or `.txt`
 - **Import:** open a design exported as `.txt`
 

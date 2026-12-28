@@ -1,10 +1,10 @@
 <script setup>
 import { uploadProject } from '../webtool/export';
 import { onWindowResize } from '../webtool/interaction';
-import { updateLayers } from '../webtool/Matrix';
 import { canSaveProjects } from '../webtool/services/projectService';
 import NavbarComponent from './NavbarComponent.vue';
 import NavbarDropdown from './NavbarDropdown.vue';
+import NavbarLayers from './NavbarLayers.vue';
 </script>
 
 <template>
@@ -21,7 +21,7 @@ import NavbarDropdown from './NavbarDropdown.vue';
     </NavbarDropdown>
 
     <NavbarDropdown name="Edit">
-      <NavbarComponent name="Layers" :handler="updateLayers" />
+      <NavbarLayers />
     </NavbarDropdown>
 
     <NavbarDropdown name="View">
@@ -48,14 +48,12 @@ export default {
       this.state.exportModal = true;
     },
     uploadProject,
-    updateLayers,
     to3dView() {
       const threeDView = document.getElementById('3d-view');
       const pixelView = document.getElementById('pixel-view');
       pixelView.style.display = 'none';
       threeDView.style.display = 'block';
       threeDView.style.width = '100%';
-      threeDView.style.float = 'right';
       onWindowResize();
     },
     toPixelView() {
@@ -64,7 +62,6 @@ export default {
       threeDView.style.display = 'none';
       pixelView.style.display = 'block';
       pixelView.style.width = '100%';
-      pixelView.style.float = 'right';
       onWindowResize();
     },
     toDualView() {
