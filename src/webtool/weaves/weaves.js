@@ -1,6 +1,4 @@
-import { importWeaves } from '../services/weavesService.js';
-
-const weaves = await importWeaves();
+import weaves from './plainWeave.json';
 
 export function initBlankWeave(matrix) {
   for (let y = 0; y < matrix.height; y++) {

@@ -2,6 +2,7 @@
 import { uploadProject } from '../webtool/export';
 import { onWindowResize } from '../webtool/interaction';
 import { updateLayers } from '../webtool/Matrix';
+import { canSaveProjects } from '../webtool/services/projectService';
 import NavbarComponent from './NavbarComponent.vue';
 import NavbarDropdown from './NavbarDropdown.vue';
 </script>
@@ -11,7 +12,11 @@ import NavbarDropdown from './NavbarDropdown.vue';
     <NavbarDropdown name="File">
       <NavbarComponent name="New" :handler="openNewModal" />
       <NavbarComponent name="Open" :handler="openImportModal" />
-      <NavbarComponent name="Save" :handler="uploadProject" />
+      <NavbarComponent
+        v-if="canSaveProjects"
+        name="Save"
+        :handler="uploadProject"
+      />
       <NavbarComponent name="Export" :handler="openExportModal" />
     </NavbarDropdown>
 

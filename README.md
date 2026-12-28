@@ -42,6 +42,8 @@ npm run db
 
 The latest saved design then opens when you load the page. Without the database, the tool starts with a two-layer plain weave.
 
+To build the site for publishing, run `npm run build`. The result is in `dist/`.
+
 ## Controls
 
 | Input | Grid | 3D model |
@@ -74,7 +76,7 @@ In a fabric with *n* layers, the tool reads each column in groups of *n* squares
 
 - Undo, redo, copy, cut, paste and the sidebar tools are placeholders.
 - `.txt` files don't store the number of layers. After importing, choose it with **Edit → Layers**.
-- The app runs with the development server only. The production build doesn't work yet.
+- Saving needs the local database, so it isn't available in the published version.
 
 ## Built with
 
