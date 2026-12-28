@@ -3,7 +3,7 @@ import { createNewProject } from '../webtool/import';
 </script>
 
 <template>
-  <form @submit="createNewProject">
+  <form @submit="submit">
     <select>
       <option value="1" selected>Single</option>
       <option value="2">Double</option>
@@ -29,6 +29,10 @@ import { createNewProject } from '../webtool/import';
 <script>
 export default {
   methods: {
+    submit(event) {
+      createNewProject(event);
+      this.closeNewModal();
+    },
     closeNewModal() {
       this.$parent.$emit('closeModal');
     },

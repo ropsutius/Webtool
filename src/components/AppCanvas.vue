@@ -28,8 +28,15 @@ import {
 #viewport {
   display: block;
   float: right;
-  width: calc(100% - 46px);
+  width: 100%;
   height: calc(100% - 26px);
+}
+
+/* Leave room for the note in App.vue */
+@media (max-width: 700px), (hover: none) {
+  #viewport {
+    height: calc(100% - 70px);
+  }
 }
 
 .webgl-content {

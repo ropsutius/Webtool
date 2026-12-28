@@ -29,7 +29,7 @@ const matrix = {
       .join(";");
   },
   testMatrix() {
-    if (this.width % this.layers !== 0 || this.width % this.layers !== 0)
+    if (this.width % this.layers !== 0 || this.height % this.layers !== 0)
       return false;
 
     for (const row of this.matrix) {

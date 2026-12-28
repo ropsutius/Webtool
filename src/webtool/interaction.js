@@ -46,6 +46,12 @@ export function onWindowResize() {
   PixelView.camera.updateProjectionMatrix();
 }
 
+// Call when the scenes are rebuilt, because the hovered objects no longer exist
+export function clearHovered() {
+  hoveredOverTubes = [];
+  hoveredOverPixels = [];
+}
+
 export function onPointerEnter() {
   isPointerInViewport = true;
 }

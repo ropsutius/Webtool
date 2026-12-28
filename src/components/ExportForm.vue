@@ -3,8 +3,8 @@ import { exportProject } from '../webtool/export';
 </script>
 
 <template>
-  <form @submit="exportProject">
-    <input type="text" />
+  <form @submit="submit">
+    <input type="text" placeholder="File name" required />
     <select id="cars">
       <option value="png">.png</option>
       <option value="tif">.tif</option>
@@ -19,6 +19,10 @@ import { exportProject } from '../webtool/export';
 <script>
 export default {
   methods: {
+    submit(event) {
+      exportProject(event);
+      this.closeExportModal();
+    },
     closeExportModal() {
       this.$parent.$emit('closeModal');
     },

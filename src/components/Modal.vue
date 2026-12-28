@@ -3,7 +3,7 @@
     <div class="modal-content">
       <div class="modal-header">
         <span class="close" @click="closeModal">&times;</span>
-        <h2>Export Project</h2>
+        <h2>{{ title }}</h2>
       </div>
       <div class="modal-body">
         <slot></slot>
@@ -14,6 +14,10 @@
 
 <script>
 export default {
+  props: {
+    title: String,
+  },
+  emits: ['closeModal'],
   methods: {
     closeModal() {
       this.$emit('closeModal');

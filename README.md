@@ -17,7 +17,7 @@ In 2022–2023 I rebuilt the interface with Vue and reworked the weave logic.
 ## Features
 
 - **Linked views:** edit in the grid or directly in the 3D model, and both update
-- **One to four layers:** start from a blank canvas or a plain weave
+- **One to four layers:** start from a blank canvas or a plain weave. The size is rounded up to fit the number of layers
 - **Valid layers:** clicking steps a yarn through the layers, so it can't end up in an impossible position
 - **Layer conversion:** view the same pattern with a different number of layers. The tool warns you if the pattern doesn't work that way
 - **Export:** `.png` and `.tif` images with one pixel per square, or `.txt`
@@ -76,7 +76,7 @@ In a fabric with *n* layers, the tool reads each column in groups of *n* squares
 
 ## Limitations
 
-- Undo, redo, copy, cut, paste and the sidebar tools are placeholders.
+- There is no undo, redo, copy or paste yet.
 - `.txt` files don't store the number of layers. After importing, choose it with **Edit → Layers**.
 - Saving needs the local database, so it isn't available in the published version.
 

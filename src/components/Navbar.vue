@@ -21,11 +21,6 @@ import NavbarDropdown from './NavbarDropdown.vue';
     </NavbarDropdown>
 
     <NavbarDropdown name="Edit">
-      <NavbarComponent name="Undo" />
-      <NavbarComponent name="Redo" />
-      <NavbarComponent name="Copy" />
-      <NavbarComponent name="Cut" />
-      <NavbarComponent name="Paste" />
       <NavbarComponent name="Layers" :handler="updateLayers" />
     </NavbarDropdown>
 

@@ -11,6 +11,7 @@ import { initThreeDControls } from "./controls.js";
 import { initPerspectiveCamera } from "./camera.js";
 import { addAxesHelpers } from "./helpers.js";
 import { addLights } from "./lights.js";
+import { clearHovered } from "./interaction.js";
 
 export let canvas, scene, renderer, controls, camera, matrix;
 
@@ -58,5 +59,6 @@ export function populateScene() {
 }
 
 export function clearScene() {
+  clearHovered();
   scene.remove.apply(scene, scene.children);
 }

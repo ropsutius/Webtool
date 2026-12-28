@@ -3,9 +3,9 @@ import { importProject } from '../webtool/import';
 </script>
 
 <template>
-  <form @submit="importProject">
+  <form @submit="submit">
     <label for="name">Choose a file: </label>
-    <input id="import-by-name-button" type="file" name="name" />
+    <input id="import-by-name-button" type="file" name="name" accept=".txt" required />
     <br />
     <button type="submit" class="btn">Open</button>
     <button type="button" class="btn" @click="closeImportModal">Cancel</button>
@@ -15,6 +15,10 @@ import { importProject } from '../webtool/import';
 <script>
 export default {
   methods: {
+    submit(event) {
+      importProject(event);
+      this.closeImportModal();
+    },
     closeImportModal() {
       this.$parent.$emit('closeModal');
     },

@@ -9,6 +9,7 @@ import {
 } from "./Materials.js";
 import { initPixelControls } from "./controls.js";
 import { initOrthographicCamera } from "./camera.js";
+import { clearHovered } from "./interaction.js";
 
 let isGridEnabled = true;
 
@@ -100,5 +101,6 @@ function addLineToSceneByPosition(position, direction = "Horizontal") {
 }
 
 export function clearScene() {
+  clearHovered();
   scene.remove.apply(scene, scene.children);
 }

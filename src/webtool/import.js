@@ -45,8 +45,10 @@ export function createNewProject(event) {
 
   const layers = parseInt(event.target[0].value);
   const weave = event.target[1].value;
-  const width = parseInt(event.target[2].value);
-  const height = parseInt(event.target[3].value);
+  // The size has to divide evenly into layers, so round it up
+  const roundUp = (size) => Math.ceil(size / layers) * layers;
+  const width = roundUp(parseInt(event.target[2].value));
+  const height = roundUp(parseInt(event.target[3].value));
 
   const newMatrix = { matrix: [], width, height, layers };
 
